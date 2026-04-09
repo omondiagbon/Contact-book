@@ -1,0 +1,43 @@
+{% extends 'contacts/base.html' %} {% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>My Contacts</h1>
+  <a href="{% url 'contact_add' %}" class="btn btn-success">+ Add Contact</a>
+</div>
+
+{% if contacts %}
+<div class="row">
+  {% for contact in contacts %}
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ contact.name }}</h5>
+        <p class="card-text">
+          <strong>Phone:</strong> {{ contact.phone }}<br />
+          <strong>Email:</strong> {{ contact.email|default:"—" }}<br />
+          <strong>Address:</strong> {{ contact.address|default:"—" }}
+        </p>
+        <div class="btn-group">
+          <a
+            href="{% url 'contact_edit' contact.pk %}"
+            class="btn btn-sm btn-outline-primary"
+            >Edit</a
+          >
+          <a
+            href="{% url 'contact_delete' contact.pk %}"
+            class="btn btn-sm btn-outline-danger"
+            >Delete</a
+          >
+        </div>
+      </div>
+      <div class="card-footer text-muted">
+        Added {{ contact.created_at|date:"M d, Y" }}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+  No contacts yet. <a href="{% url 'contact_add' %}">Add your first contact</a>.
+</div>
+{% endif %} {% endblock %}
